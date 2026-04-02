@@ -2533,6 +2533,15 @@ fun rememberSettingsItemsState(navBarNav: NavBarNav?, snackbarDisplay: SnackbarD
                     },
                     isDebugSetting = true,
                 ),
+                navBarNav?.let {basicSettingsActionItem(
+                    title = SettingsText("View app logs"),
+                    topLevelType = TopLevelType.Phone,
+                    section = Section.Diagnostics,
+                    action = {
+                        navBarNav.navigateTo(CommonRoutes.LogViewerRoute)
+                    },
+                    show = { debugOptionsEnabled },
+                ) },
                 basicSettingsActionItem(
                     title = SettingsText(Res.string.settings_post_test_notification),
                     description = SettingsText(Res.string.settings_post_test_notification_desc),
