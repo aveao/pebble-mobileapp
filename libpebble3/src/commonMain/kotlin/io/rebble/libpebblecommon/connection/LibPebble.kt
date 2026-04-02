@@ -41,6 +41,7 @@ import io.rebble.libpebblecommon.database.entity.WeatherAppEntry
 import io.rebble.libpebblecommon.database.entity.TimelinePin
 import io.rebble.libpebblecommon.database.entity.TimelineReminder
 import io.rebble.libpebblecommon.di.LibPebbleCoroutineScope
+import io.rebble.libpebblecommon.database.getLibPebbleDatabasePath
 import io.rebble.libpebblecommon.di.initKoin
 import io.rebble.libpebblecommon.health.Health
 import io.rebble.libpebblecommon.health.HealthDebugStats
@@ -125,6 +126,8 @@ public interface LibPebble : Scanning, RequestSync, LockerApi, NotificationApps,
 
     public val config: StateFlow<LibPebbleConfig>
     public fun updateConfig(config: LibPebbleConfig)
+
+    public fun getDatabasePath(): String
 
     // Generally, use these. They will act on all watches (or all connected watches, if that makes
     // sense)
@@ -575,6 +578,7 @@ public class LibPebble3 internal constructor(
     private val notificationReplies: NotificationReplies,
     private val respectDoNotDisturbMigrator: RespectDoNotDisturbMigrator,
     private val chatManager: ChatManager,
+    private val appContext: AppContext,
 ) : LibPebble, Scanning by scanning, RequestSync by webSyncManager, LockerApi by locker,
     NotificationApps by notificationApi, Calendar by phoneCalendarSyncer,
     OtherPebbleApps by otherPebbleApps, PKJSToken by jsTokenUtil, Watches by watchManager,
@@ -627,6 +631,10 @@ public class LibPebble3 internal constructor(
     override fun updateConfig(config: LibPebbleConfig) {
         logger.d("Updated config: $config")
         libPebbleConfigFlow.update(config)
+    }
+
+    override fun getDatabasePath(): String {
+        return getLibPebbleDatabasePath(appContext)
     }
 
     override val currentCall: MutableStateFlow<Call?> = MutableStateFlow(null)
