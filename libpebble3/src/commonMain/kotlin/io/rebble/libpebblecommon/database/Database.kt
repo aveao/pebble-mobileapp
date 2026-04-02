@@ -235,3 +235,5 @@ internal fun getRoomDatabase(ctx: AppContext): Database {
 }
 
 internal expect fun getDatabaseBuilder(ctx: AppContext): RoomDatabase.Builder<Database>
+
+public expect fun getLibPebbleDatabasePath(ctx: AppContext): String
