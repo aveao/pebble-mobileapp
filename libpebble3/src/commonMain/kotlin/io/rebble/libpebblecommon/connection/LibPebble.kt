@@ -42,6 +42,7 @@ import io.rebble.libpebblecommon.database.entity.TimelinePin
 import io.rebble.libpebblecommon.database.entity.TimelineReminder
 import io.rebble.libpebblecommon.di.LibPebbleCoroutineScope
 import io.rebble.libpebblecommon.database.getLibPebbleDatabasePath
+import io.rebble.libpebblecommon.locker.getLockerPBWCacheDirectory
 import io.rebble.libpebblecommon.di.initKoin
 import io.rebble.libpebblecommon.health.Health
 import io.rebble.libpebblecommon.health.HealthDebugStats
@@ -128,6 +129,7 @@ public interface LibPebble : Scanning, RequestSync, LockerApi, NotificationApps,
     public fun updateConfig(config: LibPebbleConfig)
 
     public fun getDatabasePath(): String
+    public fun getPbwCacheDirectory(): String
     public suspend fun closeDatabase()
 
     // Generally, use these. They will act on all watches (or all connected watches, if that makes
@@ -643,6 +645,10 @@ public class LibPebble3 internal constructor(
 
     override fun getDatabasePath(): String {
         return getLibPebbleDatabasePath(appContext)
+    }
+
+    override fun getPbwCacheDirectory(): String {
+        return getLockerPBWCacheDirectory(appContext).toString()
     }
 
     override suspend fun closeDatabase() {
