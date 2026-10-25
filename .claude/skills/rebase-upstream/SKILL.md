@@ -22,8 +22,6 @@ Rebase in this order. Every branch rebases onto `upstream/master` (not onto `aut
 | `auto-build-base` | CI workflows (`.github/workflows/auto-build.yml`, `sync-upstream.yml`) and `androidApp/build.gradle.kts` versionCode/signing tweaks | `androidApp/build.gradle.kts` whenever upstream touches versioning or signing |
 | `feature/logviewer` | In-app log viewer screen, `PlatformShareLauncher.share` gained a mimetype parameter | `WatchSettingsScreen.kt`, `AppNavHost.kt`, `CommonRoutes.kt`; new upstream callers of `share(` need the mimetype argument |
 | `feature/configexportimport` | Backup/restore (`coredevices.coreapp.backup.*`), adds `closeDatabase`/`getDatabasePath`/`getPbwCacheDirectory` to the `LibPebble` interface | `WatchSettingsScreen.kt`, `LibPebble.kt`, `FakeLibPebble.kt`, `LibPebbleModule.kt`; any new `LibPebble` implementation upstream needs the three methods. Also needs the coverage check below even when it rebases cleanly |
-| `no-play-update-check` | Skip the Play in-app update check for non-Play installs | `util/src/androidMain/kotlin/AppUpdate.android.kt` |
-| `mimetype-strictening` | Manifest intent filters accept `application/octet-stream` instead of `*/*` | `androidApp/src/main/AndroidManifest.xml` |
 | `nohorts` | `cohorts.rebble.io` → `cohorts.lavate.ch` | `pebble/.../firmware/Cohorts.kt` |
 | `imaging-compression` | DEFLATE'd pixel streams, ordered dithering, measured screen colours, timing logs | `libpebble3/.../imaging/*`, `PPoG.kt`, `Imaging.kt` packets, `NotificationImageStore.kt` |
 
@@ -131,7 +129,7 @@ Commit coverage additions as a new commit on `feature/configexportimport` (messa
 ```
 git switch auto-build
 git reset --hard auto-build-base
-git merge --no-edit feature/logviewer feature/configexportimport no-play-update-check mimetype-strictening nohorts imaging-compression
+git merge --no-edit feature/logviewer feature/configexportimport nohorts imaging-compression
 ```
 
 The octopus strategy refuses to run if any pair conflicts. If it aborts, merge the branches one at
@@ -164,7 +162,7 @@ End with:
 5. Push commands. One command with all refspecs needs a single passphrase entry:
 
 ```
-git push -f origin auto-build-base feature/logviewer feature/configexportimport no-play-update-check mimetype-strictening nohorts imaging-compression auto-build
+git push -f origin auto-build-base feature/logviewer feature/configexportimport nohorts imaging-compression auto-build
 ```
 
    and the per-branch form for when she wants to push selectively:
