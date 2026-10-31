@@ -111,7 +111,7 @@ public class PluginRegistry internal constructor(
 
     public companion object {
         private const val DISABLED_BUILT_INS_KEY = "disabled_built_in_plugins"
-        private const val PREFERRED_SOURCES_KEY = "preferred_source_plugins"
+        public const val PREFERRED_SOURCES_KEY: String = "preferred_source_plugins"
 
         public fun sourceKey(category: String, item: String): String = "$category/$item"
     }
