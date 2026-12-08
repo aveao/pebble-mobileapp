@@ -112,7 +112,7 @@ jobs:
               authenticated with a token that can push workflow-file changes. After verification passes, force-push exactly the
               branches step 6 lists, minus any branch you removed from the merge list:
               git push -f origin auto-build-base feature/logviewer feature/configexportimport \
-                no-play-update-check mimetype-strictening nohorts imaging-compression auto-build
+                nohorts imaging-compression auto-build
               Never push to upstream.
             - Do not open PRs or issues. Your report (step 6 items 1-4) is your final message;
               it is read from the workflow logs.
