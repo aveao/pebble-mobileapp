@@ -210,13 +210,16 @@ class BackupManager(
             lastSyncIndex = preferences.lastSyncIndex.value,
             debugDetailsEnabled = preferences.debugDetailsEnabled.value,
             approvedBeeperContacts = preferences.approvedBeeperContacts.value,
+            beeperMessageAnyone = preferences.beeperMessageAnyone.value,
             secondaryMode = preferences.secondaryMode.value.id,
             reminderProviderId = preferences.reminderProviderId.value,
+            listProviderId = preferences.listProviderId.value,
             noteProviderId = preferences.noteProviderId.value,
             noteShortcut = try {
                 Json.encodeToString(preferences.noteShortcut.value)
             } catch (_: Exception) { null },
             autoDismissActionNotifications = preferences.autoDismissActionNotifications.value,
+            actionValidationEnabled = preferences.actionValidationEnabled.value,
             phoneCalendarEnabled = preferences.phoneCalendarEnabled.value,
             platformSttDefaulted = preferences.platformSttDefaulted,
             backupEnabled = preferences.backupEnabled.value,
@@ -244,8 +247,10 @@ class BackupManager(
         preferences.setLastSyncIndex(prefs.lastSyncIndex)
         preferences.setDebugDetailsEnabled(prefs.debugDetailsEnabled)
         preferences.setApprovedBeeperContacts(prefs.approvedBeeperContacts.ifEmpty { null })
+        preferences.setBeeperMessageAnyone(prefs.beeperMessageAnyone)
         preferences.setSecondaryMode(coredevices.ring.database.SecondaryMode.fromId(prefs.secondaryMode))
         preferences.setAutoDismissActionNotifications(prefs.autoDismissActionNotifications)
+        preferences.setActionValidationEnabled(prefs.actionValidationEnabled)
         preferences.setPhoneCalendarEnabled(prefs.phoneCalendarEnabled)
         preferences.setBackupEnabled(prefs.backupEnabled)
         preferences.setUseEncryption(prefs.useEncryption)
@@ -256,6 +261,7 @@ class BackupManager(
             ?: prefs.reminderProvider?.let { legacy ->
                 LegacyProviderIds.reminderProviderId(legacy)?.let { preferences.setReminderProviderId(it) }
             }
+        prefs.listProviderId?.let { preferences.setListProviderId(it) }
         prefs.noteProviderId?.let { preferences.setNoteProviderId(it) }
             ?: prefs.noteProvider?.let { legacy ->
                 LegacyProviderIds.noteProviderId(legacy)?.let { preferences.setNoteProviderId(it) }
