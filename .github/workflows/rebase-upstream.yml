@@ -81,16 +81,20 @@ jobs:
           git rev-parse origin/auto-build > "$RUNNER_TEMP/pre-autobuild.sha"
           git rev-list --count origin/auto-build..upstream/master > "$RUNNER_TEMP/upstream-ahead.count"
 
+      - name: Install OpenCode
+        shell: bash
+        run: |
+          curl -fsSL https://opencode.ai/v2/install | bash
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+
       - name: Run OpenCode (rebase-upstream skill)
-        uses: anomalyco/opencode/github@latest
+        shell: bash
+        run: opencode run --standalone --auto --model "$MODEL" "$PROMPT"
         env:
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          model: ${{ vars.OPENCODE_MODEL || 'zai-coding-plan/glm-5.3-flash' }}
-          use_github_token: true
-          share: false
-          prompt: |
+          MODEL: ${{ vars.OPENCODE_MODEL || 'zai-coding-plan/glm-5.3-flash' }}
+          PROMPT: |
             You are running the rebase-upstream procedure on CI. Read
             .claude/skills/rebase-upstream/SKILL.md at the repo root and carry out the full
             procedure: preflight, merged-branch detection (step 1), rebasing every listed branch
